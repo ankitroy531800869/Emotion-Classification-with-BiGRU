@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Emotion Classifier · BiGRU</title>
+  <meta name="description" content="Type a sentence and see which of six emotions a BiGRU deep learning model detects." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="glow" aria-hidden="true"></div>
+
+  <div class="page">
+    <header class="top">
+      <div class="status" id="status" data-state="checking">
+        <span class="status-dot"></span>
+        <span id="statusText">Checking server</span>
+      </div>
+      <h1>How does this sentence feel?</h1>
+      <p class="lede">
+        Write anything. A BiGRU neural network reads it and picks the strongest
+        of six emotions.
+      </p>
+    </header>
+
+    <main>
+      <!-- Input -->
+      <section class="card composer" aria-labelledby="inputLabel">
+        <label id="inputLabel" for="textInput" class="field-label">Your sentence</label>
+
+        <textarea
+          id="textInput"
+          rows="4"
+          maxlength="2000"
+          placeholder="I can't believe how much this day has turned around…"
+        ></textarea>
+
+        <div class="composer-foot">
+          <span class="counter" id="counter">0 / 2000</span>
+          <div class="actions">
+            <button type="button" class="btn btn-ghost" id="clearBtn">Clear</button>
+            <button type="button" class="btn btn-primary" id="analyzeBtn">
+              <span class="btn-spinner" aria-hidden="true"></span>
+              <span class="btn-label">Analyze emotion</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="examples">
+          <span class="examples-title">Try an example</span>
+          <div class="chips" id="chips">
+            <button type="button" class="chip" data-text="I am so happy and excited, today was perfect!">Happy news</button>
+            <button type="button" class="chip" data-text="I feel so alone and nothing seems to matter anymore.">Feeling low</button>
+            <button type="button" class="chip" data-text="How dare you lie to me again, I am furious!">Betrayed</button>
+            <button type="button" class="chip" data-text="I am terrified of what is hiding in the dark.">Scared</button>
+            <button type="button" class="chip" data-text="I adore you more than words can say.">Affection</button>
+            <button type="button" class="chip" data-text="Wow, I never expected to win the prize!">Big surprise</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Results area: loading, error, result -->
+      <section class="output" id="output" aria-live="polite">
+
+        <!-- Loading -->
+        <article class="card loading" id="loadingCard" hidden>
+          <div class="loader" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <p class="loading-text">Reading your sentence</p>
+          <div class="skeleton-bars" aria-hidden="true">
+            <div class="skeleton"></div>
+            <div class="skeleton"></div>
+            <div class="skeleton"></div>
+          </div>
+        </article>
+
+        <!-- Error -->
+        <article class="card error" id="errorCard" role="alert" hidden>
+          <div class="error-icon" aria-hidden="true">!</div>
+          <div>
+            <h2 class="error-title" id="errorTitle">Something went wrong</h2>
+            <p class="error-msg" id="errorMsg"></p>
+          </div>
+        </article>
+
+        <!-- Result -->
+        <article class="card result" id="resultCard" hidden>
+          <div class="result-head">
+            <div class="emoji-wrap">
+              <span class="emoji" id="resultEmoji">😄</span>
+            </div>
+
+            <div class="result-main">
+              <p class="result-kicker">Detected emotion</p>
+              <h2 class="result-emotion" id="resultEmotion">Joy</h2>
+              <p class="result-note" id="resultNote"></p>
+            </div>
+
+            <div class="ring" role="img" id="ring" aria-label="Confidence">
+              <svg viewBox="0 0 110 110" width="110" height="110" aria-hidden="true">
+                <circle class="ring-track" cx="55" cy="55" r="46" />
+                <circle class="ring-fill" id="ringFill" cx="55" cy="55" r="46" />
+              </svg>
+              <div class="ring-text">
+                <strong id="ringValue">0%</strong>
+                <span>confidence</span>
+              </div>
+            </div>
+          </div>
+
+          <blockquote class="quote" id="resultQuote"></blockquote>
+
+          <div class="breakdown">
+            <h3>Probability breakdown</h3>
+            <ul class="bars" id="bars"></ul>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p>Detects sadness, joy, love, anger, fear and surprise. Press <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to analyze.</p>
+    </footer>
+  </div>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>

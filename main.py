@@ -23,7 +23,7 @@ E. Emotion emojis
 model_path = "models/BiGRU_Model.keras"
 
 #B. Tokenizer Path
-tokenizer_path = "models/Tokenizer.pkl"
+tokenizer_path = "models/tokenizer.pkl"
 
 #C. Max Sequence Length
 max_length = 70
